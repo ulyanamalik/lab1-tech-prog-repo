@@ -57,10 +57,10 @@ class Sword(Weapon):
 
 class Bow(Weapon):
     def __init__(self, code: str, name: str, base_price: int, damage: int, crit: float) -> None:
-        super().__init__(code, name, base_price, damage); self._crit = crit
-    def roll_damage(self) -> Hit: return Hit(self.damage * 2, True) if Dice().chance(self._crit) else Hit(self.damage, False)
+        super().__init__(code, name, base_price, damage); self._critical_chance = crit
+    def roll_damage(self) -> Hit: return Hit(self.damage * 2, True) if Dice().chance(self.critical_chance) else Hit(self.damage, False)
     @property
-    def description(self) -> str: return f"урон {self.damage}, крит {round(self._crit * 100)}%"
+    def description(self) -> str: return f"урон {self.damage}, крит {round(self.critical_chance * 100)}%"
     @property
     def critical_chance(self) -> float:
         return self._critical_chance

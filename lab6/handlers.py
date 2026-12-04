@@ -2,6 +2,7 @@ import logging
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from lab3.core import UnknownCodeError
 from lab3.game_errors import HeroAlreadyExistsError, HeroNotFoundError, InsufficientGoldError
 from .api_error import ApiError, ErrorCode, FieldError
 from .service import InventoryIndexError
@@ -19,6 +20,7 @@ def register_handlers(app: FastAPI):
     app.add_exception_handler(HeroNotFoundError, game_error_handler(404, "HERO_NOT_FOUND"))
     app.add_exception_handler(HeroAlreadyExistsError, game_error_handler(409, "HERO_NAME_TAKEN"))
     app.add_exception_handler(InsufficientGoldError, game_error_handler(409, "INSUFFICIENT_GOLD"))
+    app.add_exception_handler(UnknownCodeError, game_error_handler(400, "UNKNOWN_CODE"))
     app.add_exception_handler(InventoryIndexError, game_error_handler(400, "INVALID_INVENTORY_INDEX"))
 
     @app.exception_handler(RequestValidationError)

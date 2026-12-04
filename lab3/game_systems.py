@@ -109,13 +109,17 @@ class GameFacade:
     def create_hero(self, name, code):
         if self._heroes.find_by_name(name): 
             raise HeroAlreadyExistsError(name)
-        if self._heroes.find_by_name(name): raise ValueError("Герой уже есть")
         hc = HeroClass.by_code(code)
         h = Hero.Builder().set_name(name).set_hero_class(hc).set_starter_kit(hc.starter_kit(self._cat)).build()
         self._heroes.save(h); return h
     def explore(self, hero_name, loc_code, tactic_code):
-        h = self.get_hero(hero_name); l = next(x for x in self._locs if x.code == loc_code)
-        t = next(x for x in self.tactics if x.code == tactic_code)
+        h = self.get_hero(hero_name)
+        l = next((x for x in self._locs if x.code == loc_code), None)
+        if l is None:
+            raise UnknownCodeError("Локация", loc_code)
+        t = next((x for x in self.tactics if x.code == tactic_code), None)
+        if t is None:
+            raise UnknownCodeError("Тактика", tactic_code)
         r = l.explore(h, tactic=t)
         res = GameEventType.VICTORY if r.battle.outcome == Outcome.VICTORY else GameEventType.DEFEAT
         self._events.publish(GameEvent(res, h, r))

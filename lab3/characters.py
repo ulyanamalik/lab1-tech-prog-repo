@@ -5,14 +5,15 @@ from .core import Combatant, Hit, Damage, Dice, ArmorHandler, BarrierHandler, Ev
 from .items import Weapon, Armor, Item, WarriorKitFactory, RangerKitFactory, MageKitFactory
 
 class Achievement(Enum):
-    FIRST_BLOOD = ("first-blood", "Первая кровь")
-    LUCKY = ("lucky", "Счастливчик")
-    VETERAN = ("veteran", "Ветеран")
-    DRAGON_SLAYER = ("dragon-slayer", "Драконоборец")
+    FIRST_BLOOD = ("first-blood", "Первая кровь", "Одержите первую победу в экспедиции.")
+    LUCKY = ("lucky", "Счастливчик", "Найдите предмет с зачарованием.")
+    VETERAN = ("veteran", "Ветеран", "Достигните 5-го уровня.")
+    DRAGON_SLAYER = ("dragon-slayer", "Драконоборец", "Победите дракона.")
     
-    def __init__(self, code, display_name): 
+    def __init__(self, code, display_name, description):
         self.code = code
         self.display_name = display_name
+        self.description = description
         
     @classmethod
     def by_code(cls, code):
