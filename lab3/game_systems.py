@@ -7,6 +7,7 @@ from .items import ItemCatalog, create_default_catalog, get_enchantment_by_code
 from .characters import Hero, HeroClass, Achievement
 from .world import Forest, Crypt, DragonLair, HauntedManor, ExpeditionReport
 from .combat import Tactic, BalancedTactic, AggressiveTactic, CautiousTactic
+from .game_errors import HeroAlreadyExistsError, HeroNotFoundError
 
 class GameEventType(Enum): VICTORY="victory"; DEFEAT="defeat"; LEVEL_UP="level-up"
 
@@ -103,9 +104,11 @@ class GameFacade:
     def heroes(self): return self._heroes.find_all()
     def get_hero(self, name):
         h = self._heroes.find_by_name(name)
-        if not h: raise ValueError("Нет героя")
+        if not h: raise HeroNotFoundError(name)
         return h
     def create_hero(self, name, code):
+        if self._heroes.find_by_name(name): 
+            raise HeroAlreadyExistsError(name)
         if self._heroes.find_by_name(name): raise ValueError("Герой уже есть")
         hc = HeroClass.by_code(code)
         h = Hero.Builder().set_name(name).set_hero_class(hc).set_starter_kit(hc.starter_kit(self._cat)).build()

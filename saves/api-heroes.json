@@ -1,0 +1,37 @@
+[
+  {
+    "name": "Ульяна",
+    "heroClass": "mage",
+    "level": 2,
+    "experience": 20,
+    "gold": 72,
+    "weapon": {
+      "code": "apprentice-staff",
+      "enchantments": []
+    },
+    "armor": {
+      "code": "linen-robe",
+      "enchantments": []
+    },
+    "inventory": [
+      {
+        "code": "chainmail",
+        "enchantments": []
+      },
+      {
+        "code": "goblin-cleaver",
+        "enchantments": [
+          "fiery"
+        ]
+      },
+      {
+        "code": "hunting-bow",
+        "enchantments": []
+      }
+    ],
+    "achievements": [
+      "first-blood",
+      "lucky"
+    ]
+  }
+]

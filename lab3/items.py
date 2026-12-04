@@ -61,17 +61,26 @@ class Bow(Weapon):
     def roll_damage(self) -> Hit: return Hit(self.damage * 2, True) if Dice().chance(self._crit) else Hit(self.damage, False)
     @property
     def description(self) -> str: return f"урон {self.damage}, крит {round(self._crit * 100)}%"
+    @property
+    def critical_chance(self) -> float:
+        return self._critical_chance
 
 class Staff(Weapon):
     def __init__(self, code: str, name: str, base_price: int, damage: int, scatter: float) -> None:
         super().__init__(code, name, base_price, damage); self._scatter = scatter
-    def roll_damage(self) -> Hit: return Hit(Dice().roll(self._min_dmg, self._max_dmg), False)
+    def roll_damage(self) -> Hit: return Hit(Dice().roll(self._min_dmg, self.max_damage), False)
     @property
-    def description(self) -> str: return f"урон {self._min_dmg}-{self._max_dmg}"
+    def description(self) -> str: return f"урон {self.min_damage}-{self._max_dmg}"
     @property
     def _min_dmg(self) -> int: return round(self.damage * (1 - self._scatter))
     @property
     def _max_dmg(self) -> int: return round(self.damage * (1 + self._scatter))
+    @property
+    def min_damage(self) -> int:
+        return round(self.damage * (1 - self._scatter))
+    @property
+    def max_damage(self) -> int:
+        return round(self.damage * (1 + self._scatter))
 
 class Armor(Item):
     def __init__(self, code: str, name: str, base_price: int, defense: float) -> None:
