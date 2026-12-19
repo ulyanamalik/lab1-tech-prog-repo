@@ -31,13 +31,13 @@ class GameApiService:
         hero = self.game.get_hero(name)
         item = self._check_inventory(hero, request)
         price = self.game.sell(name, request.inventory_index)
-        return self.mapper.to_trade_response(item, price, self.mapper.to_hero_response(hero))
+        return self.mapper.to_trade_response(item, price, self.hero(name))
 
     def equip(self, name: str, request: InventoryRequest):
         hero = self.game.get_hero(name)
         self._check_inventory(hero, request)
         item = self.game.equip(name, request.inventory_index)
-        return self.mapper.to_equipment_response(item, self.mapper.to_hero_response(hero))
+        return self.mapper.to_equipment_response(item, self.hero(name))
 
     def explore(self, name: str, request: ExpeditionRequest):
         report = self.game.explore(name, request.location_code, request.tactic_code)
